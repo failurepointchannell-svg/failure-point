@@ -1,11 +1,11 @@
 """Publishes a built episode through Upload-Post (https://docs.upload-post.com/api/upload-video/).
 
-Long video -> YouTube. Each Short -> YouTube Shorts, TikTok, Instagram Reels.
+Long video -> YouTube. Each Short -> YouTube Shorts and Instagram Reels.
 
 Environment:
   UPLOAD_POST_API_KEY   API key (GitHub secret). Without it the script only prints what it would post.
   UPLOAD_POST_USER      Upload-Post profile name that has the 3 accounts connected.
-  PUBLISH_MODE          "private" (default): YouTube private, TikTok only-me, Instagram skipped
+  PUBLISH_MODE          "private" (default): YouTube private, Instagram skipped
                         (Instagram has no private posts). "public": everything public.
   SHORT_GAP_HOURS       hours between the two Shorts (default 6).
 
@@ -56,14 +56,13 @@ def main():
 
     now = dt.datetime.now(dt.timezone.utc)
     for i, sh in enumerate(m["shorts"]):
-        platforms = ["youtube", "tiktok"] + (["instagram"] if public else [])
+        platforms = ["youtube"] + (["instagram"] if public else [])
         caption = f"{sh['title']} #shorts #engineering #history"
         fields = {
             "user": user, "platform[]": platforms, "title": sh["title"][:90] + " #shorts",
             "youtube_description": f"{sh['title']}. Full story: {lg['title']} on the channel.",
             "privacyStatus": "public" if public else "private",
-            "tiktok_title": caption, "privacy_level": "PUBLIC_TO_EVERYONE" if public else "SELF_ONLY",
-            "is_aigc": True, "instagram_description": caption, "media_type": "REELS",
+            "instagram_description": caption, "media_type": "REELS",
             "async_upload": True,
         }
         if i > 0 and public:

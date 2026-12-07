@@ -1,6 +1,6 @@
 # Failure Point
 
-This repository builds the videos for the Failure Point channel. Every run takes one episode and turns it into a long video (16:9) and 2 Shorts (9:16). The same video goes to YouTube, TikTok and Instagram.
+This repository builds the videos for the Failure Point channel. Every run takes one episode and turns it into a long video (16:9) and 2 Shorts (9:16). The long video goes to YouTube, the Shorts to YouTube Shorts and Instagram Reels.
 
 ## How it works
 
@@ -14,7 +14,7 @@ This repository builds the videos for the Failure Point channel. Every run takes
 | `pipeline/render.py` | Graphic templates (titles, timers, diagrams...) |
 | `pipeline/tts.py` | Voice: ElevenLabs when a key is set, otherwise the free offline Kokoro voice |
 | `pipeline/brand.py` | Logo, banner, watermark, end screen (`assets/`) |
-| `pipeline/publish.py` | Upload to YouTube, TikTok and Instagram via Upload-Post |
+| `pipeline/publish.py` | Upload to YouTube and Instagram via Upload-Post |
 | `pipeline/episodes.py` | Picks the next episode and marks it as published |
 
 ## Settings (Settings → Secrets and variables → Actions)
@@ -32,7 +32,7 @@ Variables:
 | --- | --- |
 | `ELEVENLABS_VOICE_ID` | ID of the chosen voice in ElevenLabs |
 | `UPLOAD_POST_USER` | Profile name in Upload-Post |
-| `PUBLISH_MODE` | `private` (default: YouTube private, TikTok "only me", Instagram skipped) or `public` |
+| `PUBLISH_MODE` | `private` (default: YouTube private, Instagram skipped) or `public` |
 | `PUBLISH_ENABLED` | `true` = runs every day at 5:00. Without it, it only runs manually |
 
 ## Manual run
