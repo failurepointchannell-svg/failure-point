@@ -1,0 +1,654 @@
+{
+ "id": "0001-ariane-5",
+ "status": "ready",
+ "title": "One Line of Code Destroyed a $370 Million Rocket",
+ "description": "On 4 June 1996, Europe's brand new Ariane 5 rocket destroyed itself 37 seconds after launch. No engine failure, no storm, no sabotage. The cause was a single number that grew too big to fit in its box, inside software reused from Ariane 4.",
+ "sources": [
+  "Ariane 5 Flight 501 Failure, Report by the Inquiry Board (Paris, 19 July 1996): https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report",
+  "Ariane flight V88: https://en.wikipedia.org/wiki/Ariane_flight_V88"
+ ],
+ "tags": [
+  "ariane 5",
+  "rocket failure",
+  "software bug",
+  "engineering disaster",
+  "integer overflow",
+  "space history",
+  "esa"
+ ],
+ "thumbnail": {
+  "line1": "1 LINE",
+  "line2": "OF CODE",
+  "badge": "$370M"
+ },
+ "chapters": {
+  "hook": "Intro",
+  "context": "Europe's new rocket",
+  "launch": "Launch day",
+  "moment": "37 seconds",
+  "inquiry": "The inquiry",
+  "sri": "The rocket's inner ear",
+  "overflow": "One number too big",
+  "reuse": "Code from Ariane 4",
+  "useless": "A calculation nobody needed",
+  "chain": "The chain reaction",
+  "tests": "Why tests missed it",
+  "lessons": "Lessons and aftermath",
+  "outro": "Outro"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "lines": [
+    {
+     "visual": {
+      "t": "timer",
+      "v": "T+00:37"
+     },
+     "text": "Thirty-seven seconds after launch, a perfectly good rocket decided to destroy itself."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "No engine failure.",
+      "small": "No storm. No sabotage."
+     },
+     "text": "There was no explosion in the engines. No storm. No sabotage."
+    },
+    {
+     "visual": {
+      "t": "bits",
+      "stage": 2
+     },
+     "text": "The culprit was a single number that grew too big to fit in its box."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "ARIANE 5 · FLIGHT 501",
+      "small": "4 June 1996"
+     },
+     "text": "This is the story of Ariane 5 Flight 501, and of one of the most expensive software bugs in history."
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "lines": [
+    {
+     "visual": {
+      "t": "rocket",
+      "label": "ARIANE 5",
+      "sub": "Europe's new heavy launcher"
+     },
+     "text": "In the early 1990s, Europe was building its most ambitious rocket yet."
+    },
+    {
+     "visual": {
+      "t": "rocket",
+      "label": "ARIANE 5",
+      "sub": "Bigger payloads. Commercial launches."
+     },
+     "text": "Ariane 5 was designed to carry heavier satellites than anything before it, and to keep Europe competitive in the commercial launch business."
+    },
+    {
+     "visual": {
+      "t": "stat",
+      "big": "~10 years",
+      "small": "of development before the first flight"
+     },
+     "text": "After roughly a decade of development, it was ready for its first flight."
+    },
+    {
+     "visual": {
+      "t": "sats",
+      "small": "4 × CLUSTER satellites · ~1,200 kg each"
+     },
+     "text": "On board were four identical scientific satellites called Cluster, each weighing about twelve hundred kilograms."
+    },
+    {
+     "visual": {
+      "t": "sats",
+      "small": "Mission: study the solar wind and Earth's magnetosphere"
+     },
+     "text": "Together, they were meant to fly in formation and study how the solar wind interacts with Earth's magnetic field."
+    }
+   ]
+  },
+  {
+   "id": "launch",
+   "lines": [
+    {
+     "visual": {
+      "t": "location",
+      "big": "KOUROU",
+      "small": "French Guiana · 5.2° N, 52.8° W"
+     },
+     "text": "June fourth, 1996. Kourou, French Guiana, on the northeast coast of South America."
+    },
+    {
+     "visual": {
+      "t": "stat",
+      "big": "+7 min",
+      "small": "countdown delay for poor visibility"
+     },
+     "text": "The weather was acceptable, but poor visibility delayed the countdown by about seven minutes."
+    },
+    {
+     "visual": {
+      "t": "timer",
+      "v": "09:33:59",
+      "small": "LOCAL TIME · IGNITION"
+     },
+     "text": "At nine thirty-three and fifty-nine seconds local time, the main engine ignited, followed by the two solid rocket boosters."
+    },
+    {
+     "visual": {
+      "t": "traj",
+      "dev": 0.0,
+      "upto": 0.5
+     },
+     "text": "Ariane 5 lifted off cleanly."
+    },
+    {
+     "visual": {
+      "t": "traj",
+      "dev": 0.0,
+      "upto": 0.8
+     },
+     "text": "For the first half minute, everything looked exactly as planned."
+    }
+   ]
+  },
+  {
+   "id": "moment",
+   "lines": [
+    {
+     "visual": {
+      "t": "timer",
+      "v": "T+00:36.7",
+      "alert": true
+     },
+     "text": "Then, about thirty-seven seconds into the flight, the rocket suddenly swung its engine nozzles to their limits."
+    },
+    {
+     "visual": {
+      "t": "traj",
+      "dev": 1.0,
+      "upto": 1.0
+     },
+     "text": "It pitched over, far off its path, at an angle no rocket is built to survive."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Angle of attack > 20°",
+      "small": "aerodynamic forces tear the vehicle apart",
+      "alert": true
+     },
+     "text": "Aerodynamic forces began tearing it apart. The boosters broke away."
+    },
+    {
+     "visual": {
+      "t": "stat",
+      "big": "~4 km",
+      "small": "altitude when the self-destruct fired",
+      "alert": true
+     },
+     "text": "The self-destruct system triggered, at an altitude of about four kilometers."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Debris field",
+      "small": "swamp and savanna around the launch site"
+     },
+     "text": "Debris fell across the swamps and savanna around the launch site."
+    },
+    {
+     "visual": {
+      "t": "stat",
+      "big": "$370,000,000+",
+      "small": "lost in under 40 seconds",
+      "alert": true
+     },
+     "text": "A decade of work, and more than three hundred and seventy million dollars, were gone in under forty seconds."
+    }
+   ]
+  },
+  {
+   "id": "inquiry",
+   "lines": [
+    {
+     "visual": {
+      "t": "title",
+      "big": "The Inquiry Board",
+      "small": "ESA + CNES · chaired by Jacques-Louis Lions"
+     },
+     "text": "Soon after, the European Space Agency and the French space agency CNES set up an independent inquiry board, led by the mathematician Jacques-Louis Lions."
+    },
+    {
+     "visual": {
+      "t": "doc",
+      "big": "ARIANE 5 FLIGHT 501 FAILURE",
+      "small": "Report by the Inquiry Board · Paris, 19 July 1996"
+     },
+     "text": "Their report, published on July nineteenth, 1996, is still taught in engineering schools today."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Not a broken part.",
+      "small": "A decision."
+     },
+     "text": "Because what they found was not a broken part. It was a decision."
+    }
+   ]
+  },
+  {
+   "id": "sri",
+   "lines": [
+    {
+     "visual": {
+      "t": "sri",
+      "state": "intro"
+     },
+     "text": "To know which way it is pointing, a rocket relies on an inertial reference system."
+    },
+    {
+     "visual": {
+      "t": "sri",
+      "state": "intro"
+     },
+     "text": "Think of it as the rocket's inner ear: laser gyroscopes and accelerometers that measure every turn and every push."
+    },
+    {
+     "visual": {
+      "t": "sri",
+      "state": "two"
+     },
+     "text": "Ariane 5 carried two of these units for safety. One active, and one on hot standby, ready to take over."
+    },
+    {
+     "visual": {
+      "t": "sri",
+      "state": "obc"
+     },
+     "text": "Their readings fed the main flight computer, which steered the engines."
+    },
+    {
+     "visual": {
+      "t": "sri",
+      "state": "same"
+     },
+     "text": "Here is the catch. Both units were identical. Same hardware. Same software."
+    }
+   ]
+  },
+  {
+   "id": "overflow",
+   "lines": [
+    {
+     "visual": {
+      "t": "bits",
+      "stage": 0
+     },
+     "text": "Inside that software, a value called the horizontal bias was stored as a sixty-four bit floating point number, a format that can hold enormous values."
+    },
+    {
+     "visual": {
+      "t": "bits",
+      "stage": 1
+     },
+     "text": "At one point, the code converted it into a sixteen bit signed integer."
+    },
+    {
+     "visual": {
+      "t": "range"
+     },
+     "text": "A sixteen bit integer can only hold whole numbers between minus thirty-two thousand, seven hundred and sixty-eight, and plus thirty-two thousand, seven hundred and sixty-seven."
+    },
+    {
+     "visual": {
+      "t": "bits",
+      "stage": 2
+     },
+     "text": "If the value is bigger than that, it simply does not fit."
+    },
+    {
+     "visual": {
+      "t": "code"
+     },
+     "text": "The programmers knew this. Some conversions in the code were protected against overflow. This one was not."
+    },
+    {
+     "visual": {
+      "t": "stat",
+      "big": "4 of 7",
+      "small": "critical variables protected · to keep CPU load under 80%"
+     },
+     "text": "To keep the computer's workload low, they had decided that this value could never get that large."
+    }
+   ]
+  },
+  {
+   "id": "reuse",
+   "lines": [
+    {
+     "visual": {
+      "t": "title",
+      "big": "And they were right.",
+      "small": "...on Ariane 4."
+     },
+     "text": "And on the rocket the software was written for, they were right."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Reused from Ariane 4",
+      "small": "a proven, reliable launcher"
+     },
+     "text": "This code came from Ariane 4, Europe's previous rocket, which had flown reliably for years."
+    },
+    {
+     "visual": {
+      "t": "compare"
+     },
+     "text": "But Ariane 5 was faster. In its first moments of flight, it built up horizontal speed about five times quicker than Ariane 4."
+    },
+    {
+     "visual": {
+      "t": "timer",
+      "v": "T+00:36.7",
+      "small": "HORIZONTAL BIAS > LIMIT",
+      "alert": true
+     },
+     "text": "The horizontal bias climbed, and climbed, and at thirty-six point seven seconds, it went past the limit."
+    }
+   ]
+  },
+  {
+   "id": "useless",
+   "lines": [
+    {
+     "visual": {
+      "t": "title",
+      "big": "It wasn't even needed.",
+      "small": "The calculation had no purpose on Ariane 5"
+     },
+     "text": "The strangest part? This calculation had no purpose on Ariane 5 at all."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Alignment routine",
+      "small": "calibrates the system before launch"
+     },
+     "text": "It was part of an alignment routine, used to calibrate the system before launch."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Ariane 4 logic",
+      "small": "keep it running after liftoff · quick restart after a late hold"
+     },
+     "text": "On Ariane 4, it kept running for a short time after liftoff, so a countdown could restart quickly after a late hold."
+    },
+    {
+     "visual": {
+      "t": "stat",
+      "big": "~40 s",
+      "small": "of useless computation after liftoff on Ariane 5"
+     },
+     "text": "On Ariane 5, nobody needed it. It stayed in for commonality, and it kept running for about forty seconds into the flight."
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "lines": [
+    {
+     "visual": {
+      "t": "sri",
+      "state": "error"
+     },
+     "text": "When the number overflowed, the processor raised an error. The design rule was simple: on an error, report it and shut down."
+    },
+    {
+     "visual": {
+      "t": "sri",
+      "state": "bothdown"
+     },
+     "text": "The backup unit failed first. About fifty milliseconds later, the active unit hit the same error, with the same code, and shut down too."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Redundancy failed",
+      "small": "two identical copies, one identical mistake",
+      "alert": true
+     },
+     "text": "Redundancy did not help, because both copies made the exact same mistake."
+    },
+    {
+     "visual": {
+      "t": "sri",
+      "state": "diag"
+     },
+     "text": "Then came the final twist. The failed unit sent out a diagnostic message."
+    },
+    {
+     "visual": {
+      "t": "sri",
+      "state": "misread"
+     },
+     "text": "The flight computer did not know it was a diagnostic. It read the bit pattern as real flight data."
+    },
+    {
+     "visual": {
+      "t": "traj",
+      "dev": 1.0,
+      "upto": 1.0,
+      "ghost": true
+     },
+     "text": "It believed the rocket was badly off course, and commanded a hard correction for a deviation that had never happened."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "The rocket obeyed.",
+      "small": "",
+      "alert": true
+     },
+     "text": "The rocket obeyed. And that correction destroyed it."
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "lines": [
+    {
+     "visual": {
+      "t": "title",
+      "big": "Why didn't testing catch it?",
+      "small": ""
+     },
+     "text": "So why did no test catch this?"
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "No Ariane 5 trajectory data",
+      "small": "missing from the inertial system's specification"
+     },
+     "text": "The specification for the inertial system never included Ariane 5's trajectory data."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Simulated sensors",
+      "small": "the real units were left out of the full-system simulation"
+     },
+     "text": "The units were tested on their own, and the big system simulations used simulated sensor outputs instead of the real hardware."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "\"Would likely have exposed the failure\"",
+      "small": "Inquiry Board, on a test with the real units"
+     },
+     "text": "The inquiry board concluded that a full test with the real units would very likely have exposed the failure."
+    }
+   ]
+  },
+  {
+   "id": "lessons",
+   "lines": [
+    {
+     "visual": {
+      "t": "lessons",
+      "n": 0
+     },
+     "text": "The board's recommendations reshaped how critical software is built."
+    },
+    {
+     "visual": {
+      "t": "lessons",
+      "n": 4
+     },
+     "text": "Turn off functions you do not need in flight. Test with real trajectory data. Do not let a software error shut down a working sensor. And write down the real limits of every value, instead of assuming them."
+    },
+    {
+     "visual": {
+      "t": "sats",
+      "small": "Cluster II · launched 2000 on Soyuz-Fregat"
+     },
+     "text": "The Cluster mission was rebuilt. In 2000, four new satellites launched on Soyuz rockets and went on to study Earth's magnetic field for many years."
+    },
+    {
+     "visual": {
+      "t": "rocket",
+      "label": "ARIANE 5",
+      "sub": "later launched the James Webb Space Telescope (2021)"
+     },
+     "text": "And Ariane 5 itself became one of the most reliable rockets ever flown, later launching the James Webb Space Telescope."
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "lines": [
+    {
+     "visual": {
+      "t": "code"
+     },
+     "text": "But Flight 501 remains a warning written in code."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Thousands of engineers.",
+      "small": "A decade of testing. One number assumed to stay small."
+     },
+     "text": "A rocket built by thousands of people, tested for a decade, brought down by a number that was assumed to stay small."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "The most dangerous line",
+      "small": "is the one everyone trusts"
+     },
+     "text": "Sometimes the most dangerous line in a system is the one everyone trusts."
+    },
+    {
+     "visual": {
+      "t": "title",
+      "big": "Which failure next?",
+      "small": "Tell us in the comments"
+     },
+     "text": "This is Failure Point. Subscribe, and tell us which failure we should investigate next."
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "name": "short_A_the_moment",
+   "title": "This rocket destroyed itself after 37 seconds",
+   "hook": "37 SECONDS",
+   "lines": [
+    {
+     "scene": "hook",
+     "index": 0
+    },
+    {
+     "scene": "moment",
+     "index": 0
+    },
+    {
+     "scene": "moment",
+     "index": 1
+    },
+    {
+     "scene": "moment",
+     "index": 2
+    },
+    {
+     "scene": "moment",
+     "index": 3
+    },
+    {
+     "scene": "moment",
+     "index": 5
+    },
+    {
+     "scene": "hook",
+     "index": 2
+    }
+   ],
+   "outro": "Full story on the channel."
+  },
+  {
+   "name": "short_B_the_cause",
+   "title": "The number that destroyed a $370M rocket",
+   "hook": "ONE NUMBER TOO BIG",
+   "intro": "In 1996, Europe's brand new rocket destroyed itself. The reason was one number.",
+   "lines": [
+    {
+     "scene": "overflow",
+     "index": 0
+    },
+    {
+     "scene": "overflow",
+     "index": 1
+    },
+    {
+     "scene": "overflow",
+     "index": 3
+    },
+    {
+     "scene": "reuse",
+     "index": 2
+    },
+    {
+     "scene": "chain",
+     "index": 1
+    },
+    {
+     "scene": "chain",
+     "index": 2
+    },
+    {
+     "scene": "chain",
+     "index": 6
+    }
+   ],
+   "outro": "Full story on the channel.",
+   "intro_visual": {
+    "t": "title",
+    "big": "1996",
+    "small": "Ariane 5 · Flight 501"
+   }
+  }
+ ]
+}

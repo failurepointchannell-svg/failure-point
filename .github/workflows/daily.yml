@@ -1,0 +1,90 @@
+name: Daily episode
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 05:00 Prague time in winter, 06:00 in summer
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Upload after building (uses PUBLISH_MODE variable, default private)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-episode
+  cancel-in-progress: false
+
+jobs:
+  episode:
+    # Scheduled runs only happen once the PUBLISH_ENABLED variable is set to "true".
+    if: github.event_name == 'workflow_dispatch' || vars.PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+      UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }}
+      PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'private' }}
+      KOKORO_DIR: ${{ github.workspace }}/.kokoro
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick next episode
+        id: ep
+        run: |
+          EP=$(python3 pipeline/episodes.py next)
+          echo "path=$EP" >> "$GITHUB_OUTPUT"
+          if [ -z "$EP" ]; then echo "::warning::No episode with status ready in episodes/"; fi
+
+      - name: Install system packages
+        if: steps.ep.outputs.path != ''
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter fonts-dejavu-core fonts-dejavu-mono
+
+      - uses: actions/setup-python@v5
+        if: steps.ep.outputs.path != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        if: steps.ep.outputs.path != ''
+        run: pip install -r requirements.txt
+
+      - name: Cache offline voice model
+        if: steps.ep.outputs.path != ''
+        uses: actions/cache@v4
+        with:
+          path: .kokoro
+          key: kokoro-v1.0
+
+      - name: Download offline voice model
+        if: steps.ep.outputs.path != ''
+        run: |
+          mkdir -p .kokoro
+          [ -f .kokoro/kokoro-v1.0.onnx ] || curl -sSL -o .kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f .kokoro/voices-v1.0.bin ] || curl -sSL -o .kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+
+      - name: Build video and Shorts
+        if: steps.ep.outputs.path != ''
+        run: python pipeline/build.py "${{ steps.ep.outputs.path }}" out/
+
+      - uses: actions/upload-artifact@v4
+        if: steps.ep.outputs.path != ''
+        with:
+          name: episode-${{ github.run_number }}
+          path: out/
+          retention-days: 14
+
+      - name: Publish
+        if: steps.ep.outputs.path != '' && (inputs.publish || (github.event_name == 'schedule' && vars.PUBLISH_ENABLED == 'true'))
+        run: |
+          if [ -z "$UPLOAD_POST_API_KEY" ]; then echo "::error::UPLOAD_POST_API_KEY secret is missing"; exit 1; fi
+          python pipeline/publish.py out/*_manifest.json
+          python pipeline/episodes.py done "${{ steps.ep.outputs.path }}" "$PUBLISH_MODE"
+          git config user.name "failure-point-bot"
+          git config user.email "failure-point-bot@users.noreply.github.com"
+          git add episodes/ && git commit -m "Mark ${{ steps.ep.outputs.path }} as uploaded ($PUBLISH_MODE)" && git push
