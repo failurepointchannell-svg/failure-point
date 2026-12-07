@@ -30,6 +30,7 @@ jobs:
       UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }}
       PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'private' }}
       KOKORO_DIR: ${{ github.workspace }}/.kokoro
+      KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'af_heart' }}
     steps:
       - uses: actions/checkout@v4
 

@@ -12,7 +12,7 @@ This repository builds the videos for the Failure Point channel. Every run takes
 | --- | --- |
 | `pipeline/build.py` | Builds the video, Shorts, thumbnail and `manifest.json` |
 | `pipeline/render.py` | Graphic templates (titles, timers, diagrams...) |
-| `pipeline/tts.py` | Voice: ElevenLabs when a key is set, otherwise the free offline Kokoro voice |
+| `pipeline/tts.py` | Voice: free offline Kokoro voice (default `af_heart`); ElevenLabs only if a key is set |
 | `pipeline/brand.py` | Logo, banner, watermark, end screen (`assets/`) |
 | `pipeline/publish.py` | Upload to YouTube and Instagram via Upload-Post |
 | `pipeline/episodes.py` | Picks the next episode and marks it as published |
@@ -23,14 +23,13 @@ Secrets (passwords, nobody else can see them):
 
 | Name | Value |
 | --- | --- |
-| `ELEVENLABS_API_KEY` | API key from ElevenLabs (optional; without it the free voice is used) |
 | `UPLOAD_POST_API_KEY` | API key from Upload-Post |
 
 Variables:
 
 | Name | Value |
 | --- | --- |
-| `ELEVENLABS_VOICE_ID` | ID of the chosen voice in ElevenLabs |
+| `KOKORO_VOICE` | Free voice: `af_heart` (default), `af_bella`, `am_puck`, `am_fenrir`, `bm_fable` |
 | `UPLOAD_POST_USER` | Profile name in Upload-Post |
 | `PUBLISH_MODE` | `private` (default: YouTube private, Instagram skipped) or `public` |
 | `PUBLISH_ENABLED` | `true` = runs every day at 5:00. Without it, it only runs manually |
