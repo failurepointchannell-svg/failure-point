@@ -34,6 +34,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check publishing settings
+        env:
+          KEY_AS_VARIABLE: ${{ vars.UPLOAD_POST_API_KEY != '' }}
+          WANT_PUBLISH: ${{ inputs.publish || (github.event_name == 'schedule' && vars.PUBLISH_ENABLED == 'true') }}
+        run: |
+          if [ -n "$UPLOAD_POST_API_KEY" ]; then echo "Secret UPLOAD_POST_API_KEY: set"; else echo "Secret UPLOAD_POST_API_KEY: NOT set"; fi
+          if [ "$KEY_AS_VARIABLE" = "true" ]; then echo "::warning::UPLOAD_POST_API_KEY was saved as a Variable. It must be a Secret."; fi
+          if [ "$WANT_PUBLISH" = "true" ] && [ -z "$UPLOAD_POST_API_KEY" ]; then
+            echo "::error::Publishing requested but the UPLOAD_POST_API_KEY repository secret is missing. Nothing was built."; exit 1
+          fi
+
       - name: Pick next episode
         id: ep
         run: |
